@@ -4,5 +4,5 @@ description: 'A comment layer for the HTML pages your coding agent writes. Point
 tags: ['Go', 'AI agents', 'Open Source']
 image: '../../../public/static/fusen.png'
 link: 'https://getfusen.dev'
-order: 5
+order: 1
 ---
