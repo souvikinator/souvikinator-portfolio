@@ -11,6 +11,10 @@ const blog = defineCollection({
           60,
           'Title should be 60 characters or less for optimal Open Graph display.',
         ),
+      // Shown small under the title, and in brackets after it in link previews.
+      subtitle: z.string().max(40).optional(),
+      // Used in search results and the browser tab instead of the title. Google cuts off anything longer.
+      searchTitle: z.string().max(60).optional(),
       description: z
         .string()
         .max(
@@ -19,6 +23,8 @@ const blog = defineCollection({
         ),
       date: z.coerce.date(),
       image: image().optional(),
+      // For link previews, when the cover isn't 1200x630 and its sides would be cropped.
+      shareImage: image().optional(),
       tags: z.array(z.string()).optional(),
       authors: z.array(z.string()).optional(),
       draft: z.boolean().optional(),

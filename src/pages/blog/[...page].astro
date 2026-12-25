@@ -35,7 +35,7 @@ const years = Object.keys(postsByYear).sort((a, b) => parseInt(b) - parseInt(a))
 ---
 
 <Layout
-  title="Blog"
+  title={page.currentPage === 1 ? 'Blog' : `Blog, page ${page.currentPage}`}
   description="My simple hypertext garden where I tend to thoughts about software, life, and other things that drift through my stream of consciousness."
 >
   <Container class="flex grow flex-col gap-y-6">
@@ -68,7 +68,7 @@ const years = Object.keys(postsByYear).sort((a, b) => parseInt(b) - parseInt(a))
     <PaginationComponent
       currentPage={page.currentPage}
       totalPages={page.lastPage}
-      baseUrl="/blog/"
+      baseUrl="/blog"
       client:load
     />
   </Container>

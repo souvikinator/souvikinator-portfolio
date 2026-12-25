@@ -2,18 +2,30 @@
 import '../styles/global.css'
 import '../styles/katex.css'
 
-import { SITE } from '@/consts'
+import ArticleMeta, { type Article } from '@/components/ArticleMeta.astro'
+import { SITE, X_USERNAME } from '@/consts'
 import { ClientRouter } from 'astro:transitions'
 
 interface Props {
   title: string
+  // Replaces the title in search results and the browser tab.
+  searchTitle?: string
   description: string
   image?: string
+  article?: Article
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+// Not Astro.url: during a build it is the file's name, with .html at the end.
+const canonicalURL = new URL(Astro.originPathname, Astro.site)
 
-const { title, description, image = '/static/twitter-card.png' } = Astro.props
+const {
+  title,
+  searchTitle = title,
+  description,
+  image = '/static/twitter-card.png',
+  article,
+} = Astro.props
+const imageURL = new URL(image, Astro.url)
 ---
 
 <meta charset="utf-8" />
@@ -23,8 +35,8 @@ const { title, description, image = '/static/twitter-card.png' } = Astro.props
 <link rel="canonical" href={canonicalURL} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
-<title>{title}</title>
-<meta name="title" content={title} />
+<title>{searchTitle}</title>
+<meta name="title" content={searchTitle} />
 <meta name="description" content={description} />
 
 <link
@@ -45,23 +57,34 @@ const { title, description, image = '/static/twitter-card.png' } = Astro.props
   href="/favicon/favicon-16x16.png"
 />
 <link rel="manifest" href="/favicon/site.webmanifest" />
-<link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#121212" />
 <meta name="msapplication-TileColor" content="#121212" />
 <meta name="theme-color" content="#121212" />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:site_name" content={SITE.TITLE} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageURL} />
 
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:site" content={canonicalURL} />
+<meta property="twitter:site" content={`@${X_USERNAME}`} />
+<meta property="twitter:creator" content={`@${X_USERNAME}`} />
 <meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={imageURL} />
+
+{
+  article && (
+    <ArticleMeta
+      article={article}
+      description={description}
+      image={imageURL}
+      url={canonicalURL}
+    />
+  )
+}
 
 <ClientRouter />
 

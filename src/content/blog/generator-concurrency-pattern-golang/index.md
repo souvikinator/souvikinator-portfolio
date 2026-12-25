@@ -7,7 +7,7 @@ description: 'Learn about Generator Concurrency Pattern in Go through practical 
 image: './cover.png'
 ---
 
-In our previous post, we explored and visualized the [basics of goroutines and channels](/blog/understanding-goroutines-and-channels-in-golang/), the building blocks of Go's concurrency.
+In our previous post, we explored and visualized the [basics of goroutines and channels](/blog/understanding-goroutines-and-channels-golang), the building blocks of Go's concurrency.
 Now, let's look at how these primitives combine to form powerful patterns that solve real-world problems.
 
 In this post we'll cover **Generator Pattern** and will try to visualize them. So let's gear up as we'll be hands on through out the process.
