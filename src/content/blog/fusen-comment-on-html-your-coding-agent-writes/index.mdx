@@ -1,0 +1,55 @@
+---
+title: 'fusen: collaborative comment layer for your agent'
+subtitle: 'Claude artifact alternative'
+searchTitle: 'fusen: open-source Claude artifacts alternative for teams'
+date: 2026-12-25T22:00:00+05:30
+draft: false
+tags: ['ai', 'claude code', 'open source']
+description: 'An open-source Claude artifacts alternative. Comment on pages Claude Code, Codex and other agents write, share a link, and the agent fixes the file.'
+image: './cover.png'
+shareImage: './share.png'
+---
+
+import { Video } from '@/components/ui/video'
+import claudeCodeVideo from './fusen-claude-code.mp4'
+import teamVideo from './fusen-team-comments.mp4'
+
+These days my coding agent writes more HTML for me than I ever wrote myself.
+
+Plans, incident writeups, UI mockups, "explain this codebase to me" pages. Somewhere this year a lot of us stopped reading walls of Markdown in the terminal and started asking the agent for a proper page instead. Anthropic even wrote a whole post on [the unreasonable effectiveness of HTML](https://claude.com/blog/using-claude-code-the-unreasonable-effectiveness-of-html). And honestly, the pages look great.
+
+Then you want to change one thing.
+
+> No, not that table. The one below the chart.
+
+And now you're describing a web page in words, like you're on a call with tech support. 😅
+
+![Gru's plan meme: ask the agent for a report, it writes a lovely HTML page, then you have to explain which box is wrong, in chat](./gru-plan-meme.jpg)
+
+Add your team, and everyone has their own name for the same box.
+
+I just wanted all of us to point at the same thing.
+
+So I built [fusen](https://getfusen.dev). It puts a comment layer on the HTML pages your coding agent writes. You point at the thing, say what should change, and the agent fixes the file.
+
+That's it. That's the tool.
+
+<Video src={claudeCodeVideo} autoPlay loop muted playsInline />
+
+It's the same session that wrote the page, so I don't have to explain everything again.
+
+Then I send the link to my team, and they comment on it too.
+
+<Video src={teamVideo} autoPlay loop muted playsInline />
+
+They can't make my agent do anything though, only I can. It's my laptop after all. So we talk it through right there on the page, and once we agree on something, I ask the agent to change it.
+
+Claude has [artifacts](https://code.claude.com/docs/en/artifacts), and they're good. If your whole team is on Claude, you may not need anything else. But I like to switch between agents, so fusen works with Claude Code, Codex, OpenCode and a few more.
+
+I've renamed this project three times and rewritten it from scratch once. That usually means you either have no idea what you're doing, or you really want the thing to exist. Let's go with the second one. 😄
+
+The name that stuck is fusen (付箋), Japanese for a sticky note. Which is really all it is: sticky notes on your agent's work.
+
+It's free, open source and still early, so things will break. [Try it](https://getfusen.dev/getting-started/), and when something does break, [tell me](https://github.com/souvikinator/fusen/issues). If it saves you from typing "no, the other table" even once, I'm happy.
+
+What does your agent write for you these days, and how do you review it? Tell me on [X](https://x.com/souvikinator), I'd love to know :)

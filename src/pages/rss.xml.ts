@@ -20,11 +20,12 @@ export async function GET(context: APIContext) {
       title: SITE.TITLE,
       description: SITE.DESCRIPTION,
       site: context.site ?? SITE.SITEURL,
+      trailingSlash: false,
       items: items.map((item) => ({
         title: item.data.title,
         description: item.data.description,
         pubDate: item.data.date,
-        link: `/${item.collection}/${item.id}/`,
+        link: `/${item.collection}/${item.id}`,
       })),
     })
   } catch (error) {

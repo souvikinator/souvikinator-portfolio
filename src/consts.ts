@@ -28,9 +28,11 @@ export const NAV_LINKS: Link[] = [
   { href: '/work', label: 'work' },
 ]
 
+export const X_USERNAME = 'souvikinator'
+
 export const SOCIAL_LINKS: Link[] = [
   { href: 'https://github.com/souvikinator', label: 'GitHub' },
-  { href: 'https://x.com/souvikinator', label: 'Twitter' },
+  { href: `https://x.com/${X_USERNAME}`, label: 'Twitter' },
   { href: 'https://linkedin.com/in/souvik-kar-mahapatra', label: 'LinkedIn' },
   { href: 'mailto:souvikat001@gmail.com', label: 'Email' },
   { href: '/rss.xml', label: 'RSS' },
